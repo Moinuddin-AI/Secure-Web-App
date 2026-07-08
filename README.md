@@ -58,18 +58,18 @@ Document architecture diagram, settings, security considerations</h4>
 
 ### Flow: 
 
-	- User opens the web application  
+- User opens the web application  
 
-	- App Service retrieves database secrets from Key Vault  
+- App Service retrieves database secrets from Key Vault  
 
-	- App Service reads/writes user data in database 
+- App Service reads/writes user data in database 
 
-	- Secrets are never exposed in application code 
+- Secrets are never exposed in application code
+
+- ![Screenshot](Screenshot/secure-web-app.png)
 
 
 ## Components Used 
-
- 
 
 - Azure App Service (Web APP) 
 
@@ -80,37 +80,38 @@ Document architecture diagram, settings, security considerations</h4>
 
 ## Design Decisions 
 
- 
 
 ### Azure APP Service 
 
-	- Provides high availability through built-in load balancing and SLA-backed uptime 
+- Provides high availability through built-in load balancing and SLA-backed uptime 
 
-	- Provides automatic scaling (both horizontal and vertical) based on demand 
+- Provides automatic scaling (both horizontal and vertical) based on demand 
 
-	- Ensures secure access via HTTPS with built in SSL/TLS support 
+- Ensures secure access via HTTPS with built in SSL/TLS support
 
-	- Fully managed PaaS solution reduces infrastructure overhead 
+- Fully managed PaaS solution reduces infrastructure overhead 
 
 ### Azure Key Vault 
 
-	- Eliminates hard coded secrets in application code 
+- Eliminates hard coded secrets in application code 
 
-	- Provided RBAC and Managed Identity access to secrets  
+- Provided RBAC and Managed Identity access to secrets 
 
-	- Provides centralized and secure storage of keys, secrets and certificates  
+- Provides centralized and secure storage of keys, secrets and certificates  
 
-	- Enables secure secret retrieval at runtime 
+- Enables secure secret retrieval at runtime 
+	
+
 
 ### Azure SQL DB 
 
-	- Offers high availability with built in replication and failover 
+- Offers high availability with built in replication and failover 
 
-	- Provides automatic scaling options and performance tiers 
+- Provides automatic scaling options and performance tiers 
 
-	- Ensures data security with encryption at rest and in transit 
+- Ensures data security with encryption at rest and in transit 
 
-	- Includes automated backups and PITR 
+- Includes automated backups and PITR 
 
 
 ## Implementation Steps 
